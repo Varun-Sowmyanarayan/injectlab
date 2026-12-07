@@ -1,0 +1,7 @@
+#Lines starting with # are comments. Git ignores them
+
+venv/
+__pycache__/
+users.db
+server.log
+.DS_Store

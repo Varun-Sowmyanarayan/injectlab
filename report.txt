@@ -1,0 +1,23 @@
+=== InjectLab report ===
+
+Test: Normal login (correct password)
+  /login_vulnerable  -> LOGGED IN as alice (user)
+     SQL that ran: SELECT username, role FROM users WHERE username = 'alice' AND password = 'alicepass123'
+  /login_safe        -> LOGGED IN as alice (user)
+
+Test: Wrong password
+  /login_vulnerable  -> blocked
+     SQL that ran: SELECT username, role FROM users WHERE username = 'alice' AND password = 'wrongpass'
+  /login_safe        -> blocked
+
+Test: Injection 1: ' OR '1'='1' --
+  /login_vulnerable  -> LOGGED IN as alice (user)
+     SQL that ran: SELECT username, role FROM users WHERE username = '' OR '1'='1' --' AND password = 'anything'
+  /login_safe        -> blocked
+
+Test: Injection 2: admin' --
+  /login_vulnerable  -> LOGGED IN as admin (admin)
+     SQL that ran: SELECT username, role FROM users WHERE username = 'admin' --' AND password = 'anything'
+  /login_safe        -> blocked
+
+=== End of report ===
